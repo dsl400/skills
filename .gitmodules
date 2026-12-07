@@ -34,3 +34,7 @@
 	path = planner
 	url = git@github.com:dsl400/skill-planner.git
 	branch = main
+[submodule "rule-debugger"]
+	path = rule-debugger
+	url = git@github.com:dsl400/skill-rule-debugger.git
+	branch = main
