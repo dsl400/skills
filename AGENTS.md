@@ -46,19 +46,10 @@ LINT:
   DO    run node ./lnl/skills/lnl/lnl.mjs lint ./<name>/skills/<name>/SKILL.md
   ASK   does lint print a diagnostic?
   JUMP  REPAIR IF yes
-  JUMP  PUBLISH
+  JUMP  REVIEW
 REPAIR:
   DO    fix the line the diagnostic names
   JUMP  LINT
-PUBLISH:
-  DO    commit and push ./<name> to its main branch
-  ASK   is ./<name> a new submodule?
-  JUMP  POINTER IF no
-  DO    run git submodule add <url> <name> and git config -f .gitmodules submodule.<name>.branch main
-  DO    add the skill to the table of ./README.md
-POINTER:
-  DO    commit and push the submodule pointer of this repository
-  JUMP  REVIEW
 
 REVIEW:
   CHECK the skill lives in ./<name>/skills/<name>/SKILL.md and its tools sit next to it
@@ -69,8 +60,7 @@ REVIEW:
   CHECK lnl lint accepts SKILL.md and each rule of ./<name>/rules/
   CHECK each Markdown file of the turn passes the checks of ./write-md/skills/write-md/SKILL.md
   CHECK each fact lives in one skill; a second skill names the first and copies none of its text
-  CHECK the submodule follows main in .gitmodules and its pointer is pushed
 REPLY:
-  SAY   the skill, its commit, the pointer commit, and the open diagnostics
+  SAY   the skill and the open diagnostics
   END
 ```
